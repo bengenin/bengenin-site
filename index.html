@@ -688,12 +688,15 @@
       }
 
       async function locateVisitor() {
-        // Use the device clock immediately. A time zone alone doesn't identify a city.
+        // Prefer the device's time-zone city. A VPN or carrier can exit in another city.
         local = formatTime();
-        visitorCity.textContent = 'Your time';
-        visitor.hidden = false;
+        const zone = local.resolvedOptions().timeZone || '';
+        const namedZone = zone.includes('/') && !zone.startsWith('Etc/');
+        visitorCity.textContent = namedZone ? zone.split('/').pop().replaceAll('_', ' ') : 'Your time';
+        visitor.title = zone ? 'Your time zone · ' + zone : 'Your local time';
+        visitor.hidden = zone === 'Europe/Dublin';
         updateClocks();
-        if (location.protocol === 'file:') return;
+        if (namedZone || location.protocol === 'file:') return;
 
         try {
           const response = await fetch('/api/location', { cache: 'no-store' });
@@ -702,6 +705,7 @@
           if (!city || !timeZone) return;
           local = formatTime(timeZone);
           visitorCity.textContent = city;
+          visitor.title = 'Approximate location · ' + timeZone;
           visitor.hidden = city.toLowerCase() === 'dublin' && timeZone === 'Europe/Dublin';
           updateClocks();
         } catch {
@@ -710,9 +714,9 @@
       }
 
       locateVisitor();
-      document.addEventListener('visibilitychange', updateClocks);
-      window.addEventListener('pageshow', event => {
-        if (event.persisted) locateVisitor();
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) clearTimeout(timer);
+        else locateVisitor();
       });
     })();
 
@@ -785,7 +789,7 @@
         messages.classList.add('has-messages');
         var div = document.createElement('div');
         div.className = 'chat-msg ' + role;
-        div.textContent = text;
+        div.textContent = role === 'assistant' ? text.replace(/\*\*([^*]+)\*\*/g, '$1') : text;
         messages.appendChild(div);
         scrollToBottom();
         return div;
