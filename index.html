@@ -114,6 +114,17 @@
       font-weight: 700;
     }
 
+    header {
+      --interest-size: 18px;
+      --profile-row-height: calc(2 * var(--interest-size));
+    }
+
+    .interests,
+    .current-role,
+    .clocks {
+      min-height: var(--profile-row-height);
+    }
+
     .interests,
     .current-role,
     .clocks,
@@ -125,6 +136,7 @@
 
     .interests {
       margin-top: 20px;
+      font-size: var(--interest-size);
       gap: 0.3em;
       flex-wrap: wrap;
       color: var(--text-tertiary);
@@ -142,7 +154,7 @@
     }
 
     .interests button {
-      line-height: 2;
+      line-height: var(--profile-row-height);
       min-width: 24px;
       transition: color 160ms ease;
     }
@@ -179,7 +191,6 @@
     }
 
     .current-role {
-      margin-top: 8px;
       gap: 10px;
       color: inherit;
       text-decoration: none;
@@ -197,7 +208,6 @@
     }
 
     .clocks {
-      margin-top: 9px;
       gap: 1.6em;
       font-size: 15px;
       font-weight: 400;
@@ -470,9 +480,18 @@
         font-size: 38px;
       }
 
+      header {
+        --interest-size: clamp(15px, 4.5vw, 17px);
+      }
+
       .interests {
-        font-size: clamp(15px, 4.5vw, 17px);
         gap: 0.24em;
+      }
+
+      /* Optically center the role between the topics and smaller clock text. */
+      .current-role {
+        box-sizing: border-box;
+        padding-top: 2px;
       }
 
       .clocks {
