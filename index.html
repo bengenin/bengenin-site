@@ -71,9 +71,16 @@
       outline-offset: 4px;
     }
 
+    .portrait-link {
+      display: block;
+      width: fit-content;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      color: inherit;
+    }
+
     .portrait {
       display: block;
-      margin: 0 auto 16px;
       border-radius: 50%;
       object-fit: cover;
       object-position: center top;
@@ -83,6 +90,16 @@
 
     [data-theme="dark"] .portrait {
       mix-blend-mode: normal;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .portrait {
+        transition: transform 180ms ease;
+      }
+
+      .portrait-link:is(:hover, :focus-visible) .portrait {
+        transform: scale(1.08);
+      }
     }
 
     h1 {
@@ -126,16 +143,39 @@
 
     .interests button {
       line-height: 2;
-      text-decoration: underline;
-      text-decoration-color: var(--input-border-hover);
-      text-underline-offset: 0.24em;
-      text-decoration-thickness: 1px;
-      transition: text-decoration-color 160ms ease;
+      min-width: 24px;
+      transition: color 160ms ease;
     }
 
-    .interests button:hover,
-    .interests button:focus-visible {
-      text-decoration-color: currentColor;
+    .interests button:is(:hover, :focus-visible, [aria-expanded="true"]) {
+      text-shadow: 0.35px 0 currentColor, -0.35px 0 currentColor;
+    }
+
+    .interest-notes {
+      max-width: 420px;
+      margin-inline: auto;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      text-wrap: pretty;
+    }
+
+    .interest-notes p {
+      margin: 10px 0 18px;
+    }
+
+    .interest-notes a {
+      color: var(--text-primary);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .interest-notes a::after {
+      content: "↗";
+      font-size: 0.8em;
+      margin-left: 2px;
+      display: inline-block;
     }
 
     .current-role {
@@ -147,9 +187,9 @@
       margin-inline: auto;
     }
 
-    .current-role:hover {
-      text-decoration: underline;
-      text-underline-offset: 0.24em;
+    .current-role:hover,
+    .interest-notes a:hover {
+      opacity: 0.7;
     }
 
     [data-theme="dark"] .tagline-icon {
@@ -168,11 +208,21 @@
 
     .location {
       gap: 0.5em;
+      min-width: 0;
+    }
+
+    .location[hidden] {
+      display: none;
+    }
+
+    #visitor-city {
+      overflow-wrap: anywhere;
     }
 
     .location svg {
       width: 1em;
       height: 1em;
+      flex-shrink: 0;
     }
 
     time {
@@ -193,20 +243,10 @@
       justify-content: center;
       gap: 0.6em;
       padding: 14px 0;
-      position: relative;
       text-decoration: none;
       color: var(--text-primary);
       border-radius: 10px;
       transition: background 160ms ease, color 160ms ease;
-    }
-
-    .nav-item + .nav-item::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      height: 70%;
-      width: 1px;
-      background: var(--border-color);
     }
 
     .nav-item:hover,
@@ -449,10 +489,6 @@
         padding: 11px 0;
       }
 
-      .nav-item:nth-child(odd)::before {
-        display: none;
-      }
-
       .chat-block {
         margin-top: 44px;
       }
@@ -494,19 +530,29 @@
 
 <body>
   <header>
-    <img class="portrait" src="portrait.webp" width="52" height="52" alt="" />
+    <a class="portrait-link" href="https://www.linkedin.com/in/ben-genin/" target="_blank" rel="noopener noreferrer">
+      <img class="portrait" src="portrait.webp" width="52" height="52" alt="Ben Genin on LinkedIn" />
+    </a>
     <h1 aria-label="Ben Genin"><strong>ben</strong>genin</h1>
 
-    <div class="interests" role="group" aria-label="Suggested questions about Ben">
-      <button type="button" data-question="How does Ben use AI in his work?">AI</button>
+    <div class="interests" role="group" aria-label="Ben’s interests">
+      <button type="button" aria-controls="ai" aria-expanded="false">AI</button>
       <span aria-hidden="true">·</span>
-      <button type="button" data-question="What is Ben’s approach to go-to-market strategy?">GTM</button>
+      <button type="button" aria-controls="gtm" aria-expanded="false">GTM</button>
       <span aria-hidden="true">·</span>
-      <button type="button" data-question="How did Ben get into design?">Design</button>
+      <button type="button" aria-controls="design" aria-expanded="false">Design</button>
       <span aria-hidden="true">·</span>
-      <button type="button" data-question="What interests Ben about fashion?">Fashion</button>
+      <button type="button" aria-controls="fashion" aria-expanded="false">Fashion</button>
       <span aria-hidden="true">·</span>
-      <button type="button" data-question="What’s Ben’s background in tennis?">Tennis</button>
+      <button type="button" aria-controls="tennis" aria-expanded="false">Tennis</button>
+    </div>
+
+    <div class="interest-notes" aria-live="polite">
+      <p id="ai" hidden>I use Codex to prototype tools for my GTM work. I also used it to build <a href="https://github.com/bengenin/bengenin-site" target="_blank" rel="noopener noreferrer">this site</a> from a mockup and a portrait.</p>
+      <p id="gtm" hidden>For ideas on growth and marketing, I listen to <a href="https://www.lennysnewsletter.com/podcast" target="_blank" rel="noopener noreferrer">Lenny’s Podcast</a> and <a href="https://www.youtube.com/@MATGpod" target="_blank" rel="noopener noreferrer">Marketing Against the Grain</a>.</p>
+      <p id="design" hidden>Two restaurants shaped my eye for design. I worked with Tom Dixon on <a href="https://coaloffice.com/" target="_blank" rel="noopener noreferrer">Coal Office</a> in London and helped open <a href="https://www.restaurantshabour.com/" target="_blank" rel="noopener noreferrer">Shabour</a> in Paris.</p>
+      <p id="fashion" hidden>I’m interested in men’s tennis wear. How do you make a great tennis shirt sustainably and still keep it affordable?</p>
+      <p id="tennis" hidden>I played competitive junior tennis in Israel. These days I co-host Double Break, a Hebrew podcast about tennis.</p>
     </div>
 
     <a class="current-role" href="https://openai.com/" target="_blank" rel="noopener noreferrer">
@@ -519,14 +565,14 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 10 12 2l9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>
         </svg>
-        Dublin <time data-zone="Europe/Dublin"></time>
+        Dublin <time id="home-time"></time>
       </span>
-      <span class="location">
+      <span class="location" id="visitor" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
           <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
           <circle cx="12" cy="10" r="3"/>
         </svg>
-        Los Angeles <time data-zone="America/Los_Angeles"></time>
+        <bdi id="visitor-city">Your time</bdi> <time id="visitor-time"></time>
       </span>
     </div>
   </header>
@@ -596,29 +642,78 @@
 
   <script>
     (function () {
-      const clocks = Array.from(document.querySelectorAll('time[data-zone]'), element => ({
-        element,
-        formatter: new Intl.DateTimeFormat('en-GB', {
-          timeZone: element.dataset.zone,
-          hour: '2-digit',
-          minute: '2-digit',
-          hourCycle: 'h23'
-        })
-      }));
+      const topics = document.querySelectorAll('.interests button');
+      function showTopic(selected) {
+        topics.forEach(button => {
+          const open = button === selected;
+          button.setAttribute('aria-expanded', String(open));
+          document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+        });
+      }
+
+      topics.forEach(button => {
+        button.addEventListener('click', () => {
+          showTopic(button.getAttribute('aria-expanded') === 'true' ? null : button);
+        });
+      });
+      document.querySelector('header').addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        const active = document.querySelector('.interests [aria-expanded="true"]');
+        if (active) {
+          showTopic(null);
+          active.focus();
+        }
+      });
+    })();
+
+    (function () {
+      const homeTime = document.getElementById('home-time');
+      const visitorTime = document.getElementById('visitor-time');
+      const visitorCity = document.getElementById('visitor-city');
+      const visitor = document.getElementById('visitor');
+      const formatTime = timeZone => new Intl.DateTimeFormat('en-GB', {
+        timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      });
+      const home = formatTime('Europe/Dublin');
+      let local = formatTime();
 
       let timer;
       function updateClocks() {
         clearTimeout(timer);
         if (document.hidden) return;
         const now = new Date();
-        clocks.forEach(({ element, formatter }) => {
-          element.textContent = formatter.format(now);
-        });
+        homeTime.textContent = home.format(now);
+        visitorTime.textContent = local.format(now);
         timer = setTimeout(updateClocks, 60000 - now.getTime() % 60000);
       }
 
-      updateClocks();
+      async function locateVisitor() {
+        // Use the device clock immediately. A time zone alone doesn't identify a city.
+        local = formatTime();
+        visitorCity.textContent = 'Your time';
+        visitor.hidden = false;
+        updateClocks();
+        if (location.protocol === 'file:') return;
+
+        try {
+          const response = await fetch('/api/location', { cache: 'no-store' });
+          if (response.status !== 200) return;
+          const { city, timeZone } = await response.json();
+          if (!city || !timeZone) return;
+          local = formatTime(timeZone);
+          visitorCity.textContent = city;
+          visitor.hidden = city.toLowerCase() === 'dublin' && timeZone === 'Europe/Dublin';
+          updateClocks();
+        } catch {
+          // Keep the device time when location data is unavailable.
+        }
+      }
+
+      locateVisitor();
       document.addEventListener('visibilitychange', updateClocks);
+      window.addEventListener('pageshow', event => {
+        if (event.persisted) locateVisitor();
+      });
     })();
 
     (function () {
@@ -680,14 +775,6 @@
       var messages = document.getElementById('chat-messages');
       var sendBtn = document.getElementById('chat-send');
       var history = [];
-
-      document.querySelectorAll('[data-question]').forEach(button => {
-        button.addEventListener('click', () => {
-          input.value = button.dataset.question;
-          input.focus();
-          input.select();
-        });
-      });
 
       function scrollToBottom() {
         messages.scrollTop = messages.scrollHeight;
