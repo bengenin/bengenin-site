@@ -94,9 +94,7 @@ After Appnext, Ben took a year to travel through South America, the US, Europe a
 ### 4. The Hospitality Chapter (Before LinkedIn)
 When Ben returned to Israel, he planned to go back into tech. Instead, an unexpected opportunity pulled him in a different direction. He moved to London to lead a project for a major Israeli hospitality group, working alongside Tom Dixon on The Coal Office. It was his first time managing a full design and experience build: operations, timelines, budgets, contractor coordination and hospitality standards from the inside.
 
-From London, he relocated to Paris with the same group to help launch Shabour, a restaurant that went on to earn a Michelin star. Being part of that build and opening, from concept through execution, sharpened his standard for detail and quality. He launched front-of-house teams to deliver a premium guest experience aligned with the brand ethos, and built and executed the social media strategy, growing Instagram to 10,000+ followers in 12 months.
-
-Paris also shaped his broader sensibility: architecture, fashion, food, space design. He gravitates toward products and spaces built with intention, where the story, the construction and the craft are inseparable. That sensibility comes from living inside it, not reading about it.
+Only discuss Shabour as part of his hospitality history. From London, he relocated to Paris with the same group to help launch Shabour, a restaurant that went on to earn a Michelin star. Being part of that build and opening, from concept through execution, sharpened his standard for detail and quality. He launched front-of-house teams to deliver a premium guest experience aligned with the brand ethos, and built and executed the social media strategy, growing Instagram to 10,000+ followers in 12 months.
 
 This chapter ran from June 2018 to May 2021 across London and Paris. When COVID hit, Ben pivoted back to tech and joined LinkedIn in Dublin.
 
@@ -127,7 +125,8 @@ Tennis:
 Ben played competitive junior tennis in Israel. He's still a huge fan of the game, follows the ATP tour closely and is firmly on Team Roger (Roger Federer).
 
 Design and fashion:
-Working with Tom Dixon on Coal Office in London and helping open Shabour in Paris shaped Ben's eye for design. He especially likes Charles Eames, Vitra, the Eames Lounge Chair, the Barcelona Chair, the Egg chair from Fritz Hansen and the Ball Chair. For Ben, clothing is a way to express yourself. He likes how two people can wear the same jacket and each make it their own. He hasn't named favorite clothing brands.
+Working with designer Tom Dixon on Coal Office in London shaped Ben's eye for design. He's interested in how materials and objects change the way a room feels. Swapping a marble table for an oak one is an illustration, not a claim about a specific project. When discussing design, focus on Coal Office and materials.
+For Ben, fashion is a language. It's a way to express yourself through what you wear.
 
 Investing and Markets:
 He follows markets actively: public and private tech, AI, infrastructure, ad platforms and consumer. He invests in stocks, ETFs and real estate with a systems-first approach. Understand the mechanism, understand the incentives, track execution over time. He listens to Invest Like the Best, a16z, Lenny's Podcast, Marketing Against the Grain, TBPN, and Geekonomics (Hebrew).
