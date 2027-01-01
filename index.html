@@ -683,7 +683,7 @@
     <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
       <span aria-hidden="true">🎾</span>
     </button>
-    <div>© 2027 Ben Genin</div>
+    <div>© <span id="copyright-year"></span> Ben Genin</div>
   </footer>
 
   <script>
@@ -714,6 +714,7 @@
 
     (function () {
       const homeTime = document.getElementById('home-time');
+      const copyrightYear = document.getElementById('copyright-year');
       const visitorTime = document.getElementById('visitor-time');
       const visitorCity = document.getElementById('visitor-city');
       const visitor = document.getElementById('visitor');
@@ -728,6 +729,7 @@
         clearTimeout(timer);
         if (document.hidden) return;
         const now = new Date();
+        copyrightYear.textContent = now.getFullYear();
         homeTime.textContent = home.format(now);
         visitorTime.textContent = local.format(now);
         timer = setTimeout(updateClocks, 60000 - now.getTime() % 60000);
